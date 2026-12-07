@@ -108,7 +108,7 @@
  <div class="row justify-content-center justify-content-center";>
     <table class="fg-black table-bordered" cellpadding="8" cellspacing="0">
     <thead>
-        <tr>
+        <tr class="bg-primary">
             <th>Registration Number</th>
             <th>Name</th>
             <th>Room Number</th>
@@ -117,8 +117,8 @@
     <tbody>
         <?php if (!empty($rows)): ?>
             <?php foreach ($rows as $row): ?>
-                <tr>
-                    <td><?= htmlspecialchars($row['RegNo']) ?></td>
+                <tr class="bg-muted-primary border-black fg-white">
+                    <td ><?= htmlspecialchars($row['RegNo']) ?></td>
                     <td><?= htmlspecialchars($row['Nama']) ?></td>
                     <td><?= htmlspecialchars($row['RoomNo']) ?></td>
                 </tr>
