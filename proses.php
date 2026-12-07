@@ -20,7 +20,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $RoomNo = $_SESSION["RoomNum"];
 
     $stmt = $conn->prepare("INSERT INTO pemohon (nama, regnum, roomnum))
-    $stmt->bind_param
+    $stmt->bind_param("ss", $Nama, $RegNo, $RoomNo);
+
+        if ($stmt->execute()) {
+            echo "Saved to database!";
+        } else {
+            echo "Error: " . $stmt->error;
+        }
+
+        $stmt->close();
+    }
+
+    $conn->close();
+    ?>
 }
 */
 ?>
