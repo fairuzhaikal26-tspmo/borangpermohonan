@@ -15,10 +15,8 @@ setcookie("userregnum", $cookie_regnum, time() + (60), "/");
 setcookie("userroomnum",$cookie_roomnum , time() + (60), "/");
 
 echo "<h1 style=\"text-align:center;\">Application Accepted!</h1><br><br>";
-echo "<h1 style=\"text-align:center;\"><a href=\"/index.php\">Back</a></h1>"
+echo "<h1 style=\"text-align:center;\"><a href=\"/index.php\">Back</a></h1>";
 
-#Code if using MySQL aka Database (we are only using $_SESSION for the time being, I am just testing MySQL)
-/*
 
 $host = "localhost";
 $user = "root";
@@ -34,9 +32,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $Nama = $_SESSION["Name"];
     $RegNo = $_SESSION["RegNum"];
     $RoomNo = $_SESSION["RoomNum"];
-
-    $stmt = $conn->prepare("INSERT INTO pemohon (nama, regnum, roomnum))
-    $stmt->bind_param("ss", $Nama, $RegNo, $RoomNo);
+}
+    $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?)");
+    $stmt->bind_param("sss", $RegNo, $Nama, $RoomNo);
 
         if ($stmt->execute()) {
             echo "Saved to database!";
@@ -45,10 +43,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         }
 
         $stmt->close();
-    }
 
     $conn->close();
-    ?>
-}
-*/
 ?>

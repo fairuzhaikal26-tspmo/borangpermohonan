@@ -35,15 +35,15 @@
         <div class="row container justify-content-center needs-validation fg-black mt-10">
             <form class="form-field w-12" data-bs-validate action="\proses.php" method="POST">
                 <div class="form-field mb-5">
-                    <label for="NameInput" class="form-label-mb2">Nama :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control" id="NameInput" name="NameInput" placeholder="Example : Jane Doe"  value="<?= htmlspecialchars($_SESSION['Name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="NameInputError">
-                    <div id="NameInputError" class="invalid-feedback">Please insert your name!</div>
-                </div>  
-                <div class="form-field mb-5">
                     <label for="RegNumInput" class="form-label-mb2">Registration Number :<span class="fg-danger">*</span></label>
                     <input type="text" class="form-control" id="RegNumInput" name="RegNumInput" placeholder="Example : 18DIT25F1420" value="<?= htmlspecialchars($_SESSION['RegNum'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="RegNumError">
                     <div id="RegNumInputError" class="invalid-feedback">Please insert your registration number!!</div>
                 </div> 
+                <div class="form-field mb-5">
+                    <label for="NameInput" class="form-label-mb2">Nama :<span class="fg-danger">*</span></label>
+                    <input type="text" class="form-control" id="NameInput" name="NameInput" placeholder="Example : Jane Doe"  value="<?= htmlspecialchars($_SESSION['Name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="NameInputError">
+                    <div id="NameInputError" class="invalid-feedback">Please insert your name!</div>
+                </div>  
                 <div class="form-field mb-5">
                     <label for="RoomNoInput" class="form-label-mb2">Room Number :<span class="fg-danger">*</span></label>
                     <input type="text" class="form-control" id="RoomNoInput" name="RoomNoInput" placeholder="Example : A5-1-3" value="<?= htmlspecialchars($_SESSION['RoomNum'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="RoomNoError">
