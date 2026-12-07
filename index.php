@@ -22,21 +22,21 @@
     </nav>
 
         <div class="row container justify-content-center needs-validation fg-black mt-10">
-            <form class="form-field w-12" data-bs-validate method="POST">
+            <form class="form-field w-12" data-bs-validate action="\proses.php" method="POST">
                 <div class="form-field mb-5">
-                    <label for="NameInput" class="form-label-mb2">Name :</label>
-                    <input type="text" class="form-control" id="NameInput" name="NameInput" placeholder="Enter your name" required aria-describedby="NameInputError">
-                    <div id="NameInputError" class="invalid-feedback">Please input your name.</div>
+                    <label for="NameInput" class="form-label-mb2">Nama :</label>
+                    <input type="text" class="form-control" id="NameInput" name="NameInput" placeholder="Contoh : John Doe" required aria-describedby="NameInputError">
+                    <div id="NameInputError" class="invalid-feedback">Sila masukkan nama anda!</div>
                 </div>  
                 <div class="form-field mb-5">
-                    <label for="RegNumInput" class="form-label-mb2">Registration Number :</label>
-                    <input type="text" class="form-control" id="RegNumInput" name="RegNumInput" placeholder="Enter your name" required aria-describedby="RegNumError">
-                    <div id="RegNumInputError" class="invalid-feedback">Please insert your registration number</div>
+                    <label for="RegNumInput" class="form-label-mb2">No. Pendaftaran :</label>
+                    <input type="text" class="form-control" id="RegNumInput" name="RegNumInput" placeholder="Contoh : 18DIT25F1420" required aria-describedby="RegNumError">
+                    <div id="RegNumInputError" class="invalid-feedback">Sila masukkan nombor pendaftaran anda!</div>
                 </div> 
                 <div class="form-field mb-5">
-                    <label for="RoomNoInput" class="form-label-mb2">Registration Number :</label>
-                    <input type="text" class="form-control" id="RoomNoInput" name="RoomNoInput" placeholder="Enter your name" required aria-describedby="RoomNoError">
-                    <div id="RoomNoInputError" class="invalid-feedback">Please insert your registration number</div>
+                    <label for="RoomNoInput" class="form-label-mb2">Room Number :</label>
+                    <input type="text" class="form-control" id="RoomNoInput" name="RoomNoInput" placeholder="Contoh : A5-1-3" required aria-describedby="RoomNoError">
+                    <div id="RoomNoInputError" class="invalid-feedback">Sila masukkan nombor bilik yang anda telah pilih!</div>
                 </div> 
                 <button class="btn-solid theme-primary" type="submit" >Submit</button>
             </form>
