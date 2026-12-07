@@ -7,7 +7,7 @@ $_SESSION["RoomNum"] = $_POST["RoomNoInput"];
 
 echo "Permohonan diterima!<br><br>";
 
-#Code if using MySQL aka Database
+#Code if using MySQL aka Database (we are only using $_SESSION for the time being, I am just testing MySQL)
 /*
 $host = "localhost";
 $user = "root";
