@@ -14,10 +14,8 @@ setcookie("username", $cookie_namevalue, time() + (60), "/");
 setcookie("userregnum", $cookie_regnum, time() + (60), "/");
 setcookie("userroomnum",$cookie_roomnum , time() + (60), "/");
 
-echo "<h1 style=\"text-align:center;\">Application Accepted!</h1><br><br>";
-echo "<h1 style=\"text-align:center;\"><a href=\"/index.php\">Back</a></h1>";
 
-
+//Connecting to database
 $host = "localhost";
 $user = "root";
 $pass = "";
@@ -27,12 +25,14 @@ $conn = new mysqli($host, $user, $pass, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
+// Fetching the data from the form submission
 if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $Nama = $_SESSION["Name"];
     $RegNo = $_SESSION["RegNum"];
     $RoomNo = $_SESSION["RoomNum"];
 }
+
+// Preparing the query
     $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?) ON DUPLICATE KEY UPDATE Nama = VALUES(Nama)");
     $stmt->bind_param("sss", $RegNo, $Nama, $RoomNo);
 
@@ -46,6 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $conn->close();
 
+// makes the user stays in index.php
     header("Location: index.php");
     exit();
 ?>
