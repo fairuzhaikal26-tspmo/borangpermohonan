@@ -105,6 +105,7 @@
 
 <!-- 3. Output into HTML -->
 <div class="container">
+     <p>Current MySQL Data : </p>
  <div class="row justify-content-center justify-content-center";>
     <table class="fg-black table-bordered" cellpadding="8" cellspacing="0">
     <thead>

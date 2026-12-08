@@ -33,7 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $RegNo = $_SESSION["RegNum"];
     $RoomNo = $_SESSION["RoomNum"];
 }
-    $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?)");
+    $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?) ON DUPLICATE KEY UPDATE Nama = VALUES(Nama)");
     $stmt->bind_param("sss", $RegNo, $Nama, $RoomNo);
 
         if ($stmt->execute()) {
@@ -45,4 +45,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         $stmt->close();
 
     $conn->close();
+
+    header("Location: index.php");
+    exit();
 ?>
