@@ -26,19 +26,19 @@ if (!in_array($source, ['session', 'cookies', 'mysql'], true)) {
 
 // Taking the data from our form
 $data = [
-    'regno' => trim($_POST['regno'] ?? ''),
-    'nama' => trim($_POST['nama'] ?? ''),
-    'roomno' => trim($_POST['roomno'] ?? '')
-]
+    'RegNo' => trim($_POST['RegNo'] ?? ''),
+    'Nama' => trim($_POST['Nama'] ?? ''),
+    'RoomNo' => trim($_POST['RoomNo'] ?? '')
+];
 
 //php validation
 $errors = [];
 
 //check if required data is filled
 $requirement = [
-    'regno' => 'Sila isi nombor pendaftaran anda!',
-    'nama' =>  'Sila isi nama anda!',
-    'roomno' =>  'Sila isi nombor bilik yang dipilih!'
+    'RegNo' => 'Sila isi nombor pendaftaran anda!',
+    'Nama' =>  'Sila isi nama anda!',
+    'RoomNo' =>  'Sila isi nombor bilik yang dipilih!'
 ];
 
 foreach($requirement as $field => $message) {
@@ -53,7 +53,7 @@ if(!empty($errors)){
     $_SESSION['form_errors'] = $errors;
     $_SESSION['old_input'] = $data;
 
-    header("Location index.php?source=" . urlencode($source));
+    header("Location: index.php?source=" . urlencode($source));
     exit();
 }
 
@@ -67,21 +67,20 @@ setcookie(
 );
 
 //MySQL
-$sqldata = $conn->query(
+$result = $conn->query(
     "SELECT id FROM pemohon ORDER BY id DESC LIMIT 1"
 );
 
-if ($sqldata && $sqldata->num_rows > 0){
+if ($result && $result->num_rows > 0){
 
-    $row = $sqldata->fetch_assoc();
-    $id = (int)$row['id'];
+    $row = $result->fetch_assoc();
 
     $stmt = $conn->prepare(
         "UPDATE pemohon SET RegNo = ?, Nama = ?, RoomNo = ? WHERE id = ?"
     );
 
     $stmt->bind_param(
-        "sssi"
+        "sssi",
         $data['RegNo'],
         $data['Nama'],
         $data['RoomNo'],
@@ -90,83 +89,38 @@ if ($sqldata && $sqldata->num_rows > 0){
 
     $stmt->execute();
     $stmt->close();
+
+    //Make sure only one data can be stored
+    $stmt = $conn->prepare(
+        "DELETE FROM pemohon WHERE id != ?"
+    );
+    $stmt->bind_param("1", $id);
+    $stmt->execute();
+    $stmt->close();
+}else{
+
+$stmt = $conn->prepare(
+        "INSERT INTO pemohon
+        (RegNo, Nama, RoomNo)
+        VALUES (?, ?, ?)"
+    );
+
+    $stmt->bind_param(
+        "sss",
+        $data['RegNo'],
+        $data['Nama'],
+        $data['RoomNo']
+    );
+
+    $stmt->execute();
+    $stmt->close();
 }
 
+// close the connection with the database
+$conn->close();
 
-
-
-
-
-/*
-// Validates the input on the server
-$NamaValidation = (string) filter_input(INPUT_POST, 'Name');
-$RegNoValidation = (string) filter_input(INPUT_POST, 'RegNum');
-$RoomNoValidation = (string) filter_input(INPUT_POST, 'RoomNum');
-
-// Fetching the data from the form submission
-if ($_SERVER["REQUEST_METHOD"] == "POST"){
-    $NamaT   = trim($_POST["NameInput"] ?? '');
-    $RegNoT  = trim($_POST["RegNumInput"] ?? '');
-    $RoomNoT = trim($_POST["RoomNoInput"] ?? '');
-
-    //error array
-    $inputerror = [];
-    
-    //Check each 
-    // if everything is empty
-    if(empty($RoomNoT)){
-            $inputerror['RoomNumErr'] = 'Please enter your room number.';
-            $inputerror['NameErr'] = 'Please enter your full name.';
-            $inputerror['RegNumErr'] = 'Please enter your registration number.';
-            $_SESSION['inputerror'] = $inputerror;
-    }
-    // if Name and RegNum is empty
-    if(empty($NamaT)){
-            $inputerror['NamaErr'] = 'Please enter your full name.';
-            $inputerror['RegNumErr'] = 'Please enter your registration number.';
-            $_SESSION['inputerror'] = $inputerror;
-    }
-    // if only RegNum is empty
-    if(empty($RegNoT)){
-            $inputerror['RegNumErr'] = 'Please enter your registration number.';
-            $_SESSION['inputerror'] = $inputerror;
-    }
-    if(!empty($inputerror)) {
-        header('Location: index.php?error=invalid');
-    }else{
-                //Creating Session
-                $_SESSION["Name"] = $_POST["NameInput"];
-                $_SESSION["RegNum"] = $_POST["RegNumInput"];
-                $_SESSION["RoomNum"] = $_POST["RoomNoInput"];
-
-                $Nama   = $_POST["NameInput"];
-                $RegNo  = $_POST["RegNumInput"];
-                $RoomNo = $_POST["RoomNoInput"];
-
-                //Creating Cookie
-                $cookie_namevalue = $_SESSION["Name"];
-                $cookie_regnum = $_SESSION["RegNum"];
-                $cookie_roomnum = $_SESSION["RoomNum"];
-                setcookie("username", $cookie_namevalue, time() + (60), "/");
-                setcookie("userregnum", $cookie_regnum, time() + (60), "/");
-                setcookie("userroomnum",$cookie_roomnum , time() + (60), "/");
-
-             
-                
-                // Preparing the query only if input field is filled
-                $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?) ON DUPLICATE KEY UPDATE Nama = VALUES(Nama), RoomNo = VALUES(RoomNo)");
-                $stmt->bind_param("sss", $RegNo, $Nama, $RoomNo);
-                $stmt->execute();
-                $stmt->close();
-
-                $conn->close();
-                
-                //Sends the user back to index.php
-                header('Location: index.php');
-
-                exit();
-            }
-            
-        }
-*/     
+// Back to form
+header("Location: index.php?source=".urlencode($source));
+exit();
 ?>
+

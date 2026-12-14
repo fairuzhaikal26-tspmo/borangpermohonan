@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="en">
 <html>
 <head>
     <title>Student Dormitory Application Form</title>
@@ -8,15 +9,15 @@
 <body class="bg-white">
     <nav class="navbar bg-body-tertiary ">
         <div class="container justify-content-end" >
-            <ul class="nav  theme-primary gap-2" id="Tabs">
+            <ul class="nav theme-primary gap-2" id="Tabs">
                  <li class="nav-item" role="presentation">
-                    <button href="index.php?source=session" class="btn btn-primary">[ Session ]</button>
+                    <button class="btn btn-primary"> <a href="index.php?source=session">[ Session ]</a></button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button href="index.php?source=cookies" class="btn btn-primary">[ Cookie ]</button>
+                    <button class="btn btn-primary"><a href="index.php?source=cookies">[ Cookie ]</a></button>
                 </li>
                 <li class="nav-item">
-                    <button href="index.php?source=mysql" class="btn btn-primary">[ MySQL ]</button>
+                    <button class="btn btn-primary"><a href="index.php?source=mysql">[ MySQL ]</a></button>
                 </li>
                
             </ul>
@@ -30,15 +31,15 @@
     <div class="w-12 justify-content-center container fg-black">
         <!-- Borang -->
             <form class="form-field w-12 " action="proses.php" method="POST" novalidate>
-                <input type="hidden" name="source" value="<?= safe($source) ?>">
+                <input name="source" value="<?= safe($source) ?>">
 
                 <!-- Reg. number input -->
                 <div class="form-field mb-5">
                     <label for="RegNumInput" class="form-label-mb2">Registration Number :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control mb-3 <?= isset($errors['regno']) ? 'is-invalid' : '' ?>" placeholder="Example : 18DIT25F1420" value=" <?= safe($data['regno']) ?>">
+                    <input type="text" id="RegNumInput" class="form-control mb-3 <?= isset($errors['RegNo']) ? 'is-invalid' : '' ?>" placeholder="Example : 18DIT25F1420" value=" <?= safe($data['RegNo']) ?>">
                     <div class="fg-danger">
-                        <?php if (isset($errors['regno'])): ?>
-                            <?= safe($errors['regno']) ?>
+                        <?php if (isset($errors['RegNo'])): ?>
+                            <?= safe($errors['RegNo']) ?>
                         <?php endif; ?>
                     </div>
                 </div> 
@@ -46,20 +47,20 @@
                 <!-- Name Input -->
                 <div class="form-field mb-5">
                     <label for="NameInput" class="form-label-mb2">Nama :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control mb-3 <?= isset($errors['nama']) ? 'is-invalid' : '' ?>" placeholder="Example : Jane Doe" value=" <?= safe($data['nama']) ?>">
+                    <input type="text" id="NameInput" class="form-control mb-3 <?= isset($errors['Nama']) ? 'is-invalid' : '' ?>" placeholder="Example : Jane Doe" value=" <?= safe($data['Nama']) ?>">
                     <div class="fg-danger">
-                        <?php if (isset($errors['nama'])): ?>
-                            <?= safe($errors['nama']) ?>
+                        <?php if (isset($errors['Nama'])): ?>
+                            <?= safe($errors['Nama']) ?>
                         <?php endif; ?>
                     </div>
                 </div>  
                 <!-- Room number input -->
                 <div class="form-field mb-5">
                     <label for="RoomNoInput" class="form-label-mb2">Room Number :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control mb-3 <?= isset($errors['roomno']) ? 'is-invalid' : '' ?>" placeholder="Example : A5-2-3" value=" <?= safe($data['roomno']) ?>">
+                    <input type="text" id="RoomNoInput" class="form-control mb-3 <?= isset($errors['RoomNo']) ? 'is-invalid' : '' ?>" placeholder="Example : A5-2-3" value=" <?= safe($data['RoomNo']) ?>">
                         <div class="fg-danger">
-                            <?php if (isset($errors['roomno'])): ?>
-                                <?= safe($errors['roomno']) ?>
+                            <?php if (isset($errors['RoomNo'])): ?>
+                                <?= safe($errors['RoomNo']) ?>
                             <?php endif; ?>
                         </div>
                 </div> 

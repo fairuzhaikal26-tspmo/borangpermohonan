@@ -29,19 +29,19 @@ if (!in_array($source, ['session', 'cookies', 'mysql'], true)) {
 
 // empty default data
 $data = [
-    'regno' => '',
-    'nama' => '',
-    'roomno' => '',
+    'RegNo' => '',
+    'Nama' => '',
+    'RoomNo' => '',
 ];
 
 // Get session data
-if ($source === 'session' && isset($_SESSION['permohonan'])) {
-    $data = array_merge($data, $_SESSION['permohonan']);
+if ($source === 'session' && isset($_SESSION['pemohon'])) {
+    $data = array_merge($data, $_SESSION['pemohon']);
 }
 
 // Get cookie data
-if ($source === 'cookies' && isset($_COOKIE['permohonan'])) {
-    $cookieData = json_decode($_COOKIE['permohonan'], true);
+if ($source === 'cookies' && isset($_COOKIE['pemohon'])) {
+    $cookieData = json_decode($_COOKIE['pemohon'], true);
 
     if (is_array($cookieData)) {
         $data = array_merge($data, $cookieData);
@@ -51,7 +51,7 @@ if ($source === 'cookies' && isset($_COOKIE['permohonan'])) {
 // Get SQL data
 if ($source === 'mysql') {
     $result = $conn->query(
-        "SELECT * FROM pemohon ORDER BY id DESC LIMIT 1"
+        "SELECT * FROM pemohon"
     );
 
     if ($result && $result->num_rows > 0) {
@@ -74,8 +74,6 @@ function safe($value) {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-        
-        
 require 'borang.view.php' ?>
 
 
