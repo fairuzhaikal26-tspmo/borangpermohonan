@@ -2,10 +2,6 @@
     <?php
     session_start();
 
-    ?>
-
-    <?php
-
     
    //Connecting to database
     $host = "localhost";
@@ -51,11 +47,11 @@ if ($source === 'cookies' && isset($_COOKIE['pemohon'])) {
 // Get SQL data
 if ($source === 'mysql') {
     $result = $conn->query(
-        "SELECT * FROM pemohon"
+        "SELECT * FROM pemohon ORDER BY id LIMIT 1"
     );
 
     if ($result && $result->num_rows > 0) {
-        $data = array_merge($data, $result->fetch_assoc());
+        $data = $result->fetch_assoc();
     }
 }
 

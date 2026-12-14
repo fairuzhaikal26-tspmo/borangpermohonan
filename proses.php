@@ -20,32 +20,43 @@ session_start();
 //data source
 $source = $_POST['source'] ?? 'session';
 
+
+
 if (!in_array($source, ['session', 'cookies', 'mysql'], true)) {
     $source = 'session';
 }
 
 // Taking the data from our form
-$data = [
-    'RegNo' => trim($_POST['RegNo'] ?? ''),
-    'Nama' => trim($_POST['Nama'] ?? ''),
-    'RoomNo' => trim($_POST['RoomNo'] ?? '')
-];
+$regno = trim($_POST['RegNo'] ?? '');
+$nama = trim($_POST['Nama'] ?? '');
+$roomno = trim($_POST['RoomNo'] ?? '');
 
-//php validation
+
+//to store errors
 $errors = [];
 
 //check if required data is filled
-$requirement = [
-    'RegNo' => 'Sila isi nombor pendaftaran anda!',
-    'Nama' =>  'Sila isi nama anda!',
-    'RoomNo' =>  'Sila isi nombor bilik yang dipilih!'
+// ___________________ REG. NUMBER!!!!!!!!!!!!!!!!!!!!!!!!!!!!_________________________
+if($regno === ''){
+    $errors['RegNo'] = "Sila masukkan nombor pendaftaran anda!";
+}
+
+// ___________________ NAMA!!!!!!!!!!!!!!!!!!!!!!!!!!!!_________________________
+if($nama === ''){
+    $errors['Nama'] = "Sila masukkan nama anda!";
+}
+
+// ___________________ ROOM NUMBER!!!!!!!!!!!!!!!!!!!!!!!!!!!!_________________________
+if($roomno === ''){
+    $errors['RoomNo'] = "Sila masukkan nombor bilik yang anda pilih!";
+}
+
+$data = [
+    'RegNo' => $regno,
+    'Nama' => $nama,
+    'RoomNo' => $roomno
 ];
 
-foreach($requirement as $field => $message) {
-    if ($data[$field] === ''){
-        $errors[$field] = $message;
-    }
-}
 
 //Send back to the form if an error occurs
 if(!empty($errors)){
@@ -71,9 +82,10 @@ $result = $conn->query(
     "SELECT id FROM pemohon ORDER BY id DESC LIMIT 1"
 );
 
-if ($result && $result->num_rows > 0){
+if ($result && $result->num_rows > 0) {
 
     $row = $result->fetch_assoc();
+    $id = (int)$row['id']; 
 
     $stmt = $conn->prepare(
         "UPDATE pemohon SET RegNo = ?, Nama = ?, RoomNo = ? WHERE id = ?"
@@ -94,15 +106,13 @@ if ($result && $result->num_rows > 0){
     $stmt = $conn->prepare(
         "DELETE FROM pemohon WHERE id != ?"
     );
-    $stmt->bind_param("1", $id);
+    $stmt->bind_param("i", $id); // Changed "1" to "i"
     $stmt->execute();
     $stmt->close();
-}else{
 
-$stmt = $conn->prepare(
-        "INSERT INTO pemohon
-        (RegNo, Nama, RoomNo)
-        VALUES (?, ?, ?)"
+} else {
+    $stmt = $conn->prepare(
+        "INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?, ?, ?)"
     );
 
     $stmt->bind_param(
