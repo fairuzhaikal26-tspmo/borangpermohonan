@@ -19,10 +19,6 @@ $NamaValidation = (string) filter_input(INPUT_POST, 'Name');
 $RegNoValidation = (string) filter_input(INPUT_POST, 'RegNum');
 $RoomNoValidation = (string) filter_input(INPUT_POST, 'RoomNum');
 
-
-
-
-
 //Connecting to database
 $host = "localhost";
 $user = "root";
