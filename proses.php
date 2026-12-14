@@ -68,7 +68,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
                 
                 // Preparing the query only if input field is filled
-                $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?) ON DUPLICATE KEY UPDATE Nama = VALUES(Nama), RoomNo = VALUES(RoomNo)");");
+                $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?) ON DUPLICATE KEY UPDATE Nama = VALUES(Nama), RoomNo = VALUES(RoomNo)");
                 $stmt->bind_param("sss", $RegNo, $Nama, $RoomNo);
                 $stmt->execute();
                 $stmt->close();
