@@ -39,7 +39,7 @@ $messages = [
         
     <div class="tab-content fg-black">
         <!-- Session -->
-         <div class="tab pane show active" id="Borang" role="tabpanel" aria-labelledby="borang-tab" tabindex="0">
+         <div class="tab pane" id="Borang" role="tabpanel" aria-labelledby="borang-tab" tabindex="0">
                 <div class="fg-danger m-3">
                     <?= isset($messages[$error]) ? alert($messages[$error]) : '' ?>
                 </div>
