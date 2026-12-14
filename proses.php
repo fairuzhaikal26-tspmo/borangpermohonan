@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+
+/*
 // Validates the input on the server
 $NamaValidation = (string) filter_input(INPUT_POST, 'Name');
 $RegNoValidation = (string) filter_input(INPUT_POST, 'RegNum');
@@ -54,18 +56,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                 setcookie("userregnum", $cookie_regnum, time() + (60), "/");
                 setcookie("userroomnum",$cookie_roomnum , time() + (60), "/");
 
-                //Connecting to database
-                    $host = "localhost";
-                    $user = "root";
-                    $pass = "";
-                    $dbname = "permohonan";
-
-                    $conn = new mysqli($host, $user, $pass, $dbname);
-                    
-                    if ($conn->connect_error) {
-                        die("Connection failed: " . $conn->connect_error);
-                    }
-
+             
                 
                 // Preparing the query only if input field is filled
                 $stmt = $conn->prepare("INSERT INTO pemohon (RegNo, Nama, RoomNo) VALUES (?,?,?) ON DUPLICATE KEY UPDATE Nama = VALUES(Nama), RoomNo = VALUES(RoomNo)");
@@ -82,5 +73,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
             }
             
         }
-        
+*/     
 ?>
