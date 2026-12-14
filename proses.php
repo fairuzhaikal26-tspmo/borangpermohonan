@@ -106,7 +106,7 @@ if ($result && $result->num_rows > 0) {
     $stmt = $conn->prepare(
         "DELETE FROM pemohon WHERE id != ?"
     );
-    $stmt->bind_param("i", $id); // Changed "1" to "i"
+    $stmt->bind_param("i", $id); // Changed "1" to "i" (i apparently changed it to 1 accidentally)
     $stmt->execute();
     $stmt->close();
 
