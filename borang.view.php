@@ -6,6 +6,16 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+<?php
+require_once __DIR__ . '/index.php';
+
+
+$error = (string) filter_input(INPUT_GET, 'error');
+
+$messages = [
+    'invalid' => 'Sila masukkan semua data!',
+];
+?>
 <body class="bg-white">
     <nav class="navbar bg-body-tertiary ">
         <div class="container justify-content-end nav" >
@@ -27,23 +37,25 @@
             <h1 class="navbar-brand fs-xl">Student Dormitory Application Form</h1>
         </div>
     </nav>
-
+        <div class="fg-danger m-3">
+        <?= isset($messages[$error]) ? alert($messages[$error]) : '' ?>
+           </div>
         <div class="row container justify-content-center needs-validation fg-black mt-10">
-            <form class="form-field w-12" data-bs-validate action="\proses.php" method="POST">
+            
+            
+         
+            <form class="form-field w-12" action="\proses.php" method="POST">
                 <div class="form-field mb-5">
                     <label for="RegNumInput" class="form-label-mb2">Registration Number :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control" id="RegNumInput" name="RegNumInput" placeholder="Example : 18DIT25F1420" value="<?= htmlspecialchars($_SESSION['RegNum'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="RegNumError">
-                    <div id="RegNumInputError" class="invalid-feedback">Please insert your registration number!!</div>
+                    <input type="text" class="form-control mb-3" id="RegNumInput" name="RegNumInput" placeholder="Example : 18DIT25F1420" value="<?= htmlspecialchars($_SESSION['RegNum'] ?? '', ENT_QUOTES, 'UTF-8') ?>" >
                 </div> 
                 <div class="form-field mb-5">
                     <label for="NameInput" class="form-label-mb2">Nama :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control" id="NameInput" name="NameInput" placeholder="Example : Jane Doe"  value="<?= htmlspecialchars($_SESSION['Name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="NameInputError">
-                    <div id="NameInputError" class="invalid-feedback">Please insert your name!</div>
+                    <input type="text" class="form-control mb-3" id="NameInput" name="NameInput" placeholder="Example : Jane Doe"  value="<?= htmlspecialchars($_SESSION['Name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" >
                 </div>  
                 <div class="form-field mb-5">
                     <label for="RoomNoInput" class="form-label-mb2">Room Number :<span class="fg-danger">*</span></label>
-                    <input type="text" class="form-control" id="RoomNoInput" name="RoomNoInput" placeholder="Example : A5-1-3" value="<?= htmlspecialchars($_SESSION['RoomNum'] ?? '', ENT_QUOTES, 'UTF-8') ?>" required aria-describedby="RoomNoError">
-                    <div id="RoomNoInputError" class="invalid-feedback">Please enter the number selected room!</div>
+                    <input type="text" class="form-control mb-3" id="RoomNoInput" name="RoomNoInput" placeholder="Example : A5-1-3" value="<?= htmlspecialchars($_SESSION['RoomNum'] ?? '', ENT_QUOTES, 'UTF-8') ?>" >
                 </div> 
                 <button class="btn-solid theme-primary" type="submit" >Submit</button>
             </form>

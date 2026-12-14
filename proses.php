@@ -14,6 +14,14 @@ setcookie("username", $cookie_namevalue, time() + (60), "/");
 setcookie("userregnum", $cookie_regnum, time() + (60), "/");
 setcookie("userroomnum",$cookie_roomnum , time() + (60), "/");
 
+// Validates the input on the server
+$NamaValidation = (string) filter_input(INPUT_POST, 'Name');
+$RegNoValidation = (string) filter_input(INPUT_POST, 'RegNum');
+$RoomNoValidation = (string) filter_input(INPUT_POST, 'RoomNum');
+
+
+
+
 
 //Connecting to database
 $host = "localhost";
@@ -30,6 +38,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $Nama = $_SESSION["Name"];
     $RegNo = $_SESSION["RegNum"];
     $RoomNo = $_SESSION["RoomNum"];
+    if(empty($Nama)){
+           header('Location: index.php?error=invalid');
+    }else{
+        header('Location: index.php');
+    }
 }
 
 // Preparing the query
@@ -46,7 +59,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $conn->close();
 
-// makes the user stays in index.php
-    header("Location: index.php");
-    exit();
+
+
+
+
 ?>

@@ -5,6 +5,18 @@
     ?>
     
     <?php
+
+    function e(?string $text): string
+    {
+    return htmlspecialchars($text ?? '', ENT_QUOTES, 'UTF-8');
+    }
+
+
+    function alert(string $message, string $type = 'danger'): string
+    {
+    return '<div class="alert bg-subtle-danger alert-' . e($type) . '">' . e($message) . '</div>';
+    }
+
     # CONNECTS TO THE DATABASE 
     
             $host = "localhost";
@@ -25,6 +37,6 @@
 }
         
         
-        require 'borang_view.php' ?>
+        require 'borang.view.php' ?>
 
 
