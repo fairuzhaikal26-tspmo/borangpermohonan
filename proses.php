@@ -1,6 +1,101 @@
 <?php
 session_start();
 
+// Establish connection with the database
+    $host = "localhost";
+    $user = "root";
+    $pass = "";
+    $dbname = "permohonan";
+
+    $conn = new mysqli($host, $user, $pass, $dbname);
+
+    $source = $_GET['source'] ?? 'session';
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    $conn->set_charset("utf8mb4");
+
+//data source
+$source = $_POST['source'] ?? 'session';
+
+if (!in_array($source, ['session', 'cookies', 'mysql'], true)) {
+    $source = 'session';
+}
+
+// Taking the data from our form
+$data = [
+    'regno' => trim($_POST['regno'] ?? ''),
+    'nama' => trim($_POST['nama'] ?? ''),
+    'roomno' => trim($_POST['roomno'] ?? '')
+]
+
+//php validation
+$errors = [];
+
+//check if required data is filled
+$requirement = [
+    'regno' => 'Sila isi nombor pendaftaran anda!',
+    'nama' =>  'Sila isi nama anda!',
+    'roomno' =>  'Sila isi nombor bilik yang dipilih!'
+];
+
+foreach($requirement as $field => $message) {
+    if ($data[$field] === ''){
+        $errors[$field] = $message;
+    }
+}
+
+//Send back to the form if an error occurs
+if(!empty($errors)){
+
+    $_SESSION['form_errors'] = $errors;
+    $_SESSION['old_input'] = $data;
+
+    header("Location index.php?source=" . urlencode($source));
+    exit();
+}
+
+//Storing data
+//Session
+$_SESSION['pemohon'] = $data;
+
+//Cookie
+setcookie(
+    'pemohon', json_encode($data), time() + 120, '/'
+);
+
+//MySQL
+$sqldata = $conn->query(
+    "SELECT id FROM pemohon ORDER BY id DESC LIMIT 1"
+);
+
+if ($sqldata && $sqldata->num_rows > 0){
+
+    $row = $sqldata->fetch_assoc();
+    $id = (int)$row['id'];
+
+    $stmt = $conn->prepare(
+        "UPDATE pemohon SET RegNo = ?, Nama = ?, RoomNo = ? WHERE id = ?"
+    );
+
+    $stmt->bind_param(
+        "sssi"
+        $data['RegNo'],
+        $data['Nama'],
+        $data['RoomNo'],
+        $id
+    );
+
+    $stmt->execute();
+    $stmt->close();
+}
+
+
+
+
+
 
 /*
 // Validates the input on the server
