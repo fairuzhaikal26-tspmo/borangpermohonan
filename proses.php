@@ -21,7 +21,6 @@ session_start();
 $source = $_POST['source'] ?? 'session';
 
 
-
 if (!in_array($source, ['session', 'cookies', 'mysql'], true)) {
     $source = 'session';
 }

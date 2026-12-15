@@ -20,6 +20,7 @@
                 </li>
             </ul>
         </div>
+        
         <!-- BIG TITLE -->
         <div class="container justify-content-center">
             <h1 class="navbar-brand fs-xl">Student Dormitory Application Form</h1>

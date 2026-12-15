@@ -1,8 +1,7 @@
-
-    <?php
+<?php
     session_start();
 
-    
+
    //Connecting to database
     $host = "localhost";
     $user = "root";
